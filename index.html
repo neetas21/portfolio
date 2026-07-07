@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neeta Singh — Data &amp; ML Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --paper-2:#F5F6FA;
+    --ink:#10142B;
+    --ink-soft:#454A63;
+    --grid:#E4E6EF;
+    --blue:#2F5AFF;
+    --pink:#FF4470;
+    --lime:#8FBF00;
+    --amber:#FF9E1B;
+    --purple:#8A4FFF;
+    --radius:6px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+  a{color:var(--blue); text-decoration:none; font-weight:500;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--blue); outline-offset:3px;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; margin:0; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:2px solid var(--ink);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:60px;}
+  .brand-mark{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink); font-weight:600; letter-spacing:0.04em;}
+  .brand-mark .dot{color:var(--pink);}
+  .navlinks{display:flex; gap:26px; font-family:'IBM Plex Mono',monospace; font-size:13px;}
+  .navlinks a{color:var(--ink-soft); font-weight:500;}
+  .navlinks a:hover{color:var(--blue); text-decoration:none;}
+
+  /* HERO */
+  header.hero{padding:88px 0 56px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--paper);
+    letter-spacing:0.1em; text-transform:uppercase; margin-bottom:20px; display:inline-block;
+    background:var(--ink); padding:5px 12px; border-radius:3px;
+  }
+  h1.name{font-size:clamp(42px,7vw,68px); font-weight:700; color:var(--ink); line-height:1.02;}
+  h1.name .hl{
+    background:linear-gradient(180deg, transparent 62%, var(--lime) 62%);
+    padding:0 2px;
+  }
+  .role{
+    font-family:'IBM Plex Mono',monospace; font-size:15px; color:var(--blue); font-weight:600;
+    margin-top:16px; letter-spacing:0.01em;
+  }
+  .tagline{max-width:580px; font-size:17.5px; color:var(--ink-soft); margin-top:20px;}
+  .hero-cta{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600;
+    padding:12px 20px; border-radius:var(--radius);
+    border:2px solid var(--ink); color:var(--ink);
+    transition:transform .12s, background .12s, color .12s;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .btn:hover{transform:translate(-2px,-2px); box-shadow:3px 3px 0 var(--ink); text-decoration:none;}
+  .btn.primary{background:var(--ink); color:var(--paper);}
+  .btn.primary:hover{background:var(--blue); border-color:var(--blue); box-shadow:3px 3px 0 var(--ink);}
+
+  .title-block{
+    margin-top:52px; border:2px solid var(--ink); border-radius:var(--radius);
+    background:var(--paper-2);
+    display:grid; grid-template-columns:repeat(3,1fr);
+  }
+  .title-block div{
+    padding:14px 18px; border-right:1px solid var(--grid);
+  }
+  .title-block div:last-child{border-right:none;}
+  .title-block .label{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;}
+  .title-block .val{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink); font-weight:600;}
+
+  /* DIMENSION DIVIDER */
+  .divider{display:flex; align-items:center; gap:14px; margin:0 0 42px;}
+  .divider .lbl{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; color:var(--ink);
+    white-space:nowrap;
+  }
+  .divider .swatch{width:14px; height:14px; border-radius:3px;}
+  .divider .rule{flex:1; height:2px; background:var(--ink);}
+
+  section{padding:60px 0;}
+  section#about{padding-top:16px;}
+
+  .about-text{max-width:640px; font-size:16.5px; color:var(--ink-soft);}
+
+  /* PROJECTS */
+  .project{
+    border:2px solid var(--ink);
+    border-radius:10px;
+    background:var(--paper);
+    padding:28px 30px;
+    margin-bottom:24px;
+    position:relative;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .project::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:8px;
+    background:var(--accent); border-radius:10px 0 0 10px;
+  }
+  .project{padding-left:38px;}
+  .project:hover{transform:translate(-3px,-3px); box-shadow:5px 5px 0 var(--accent);}
+  .project-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px;}
+  .project-idx{
+    font-family:'IBM Plex Mono',monospace; color:var(--paper); font-weight:700; font-size:13px;
+    background:var(--accent); padding:3px 9px; border-radius:4px;
+  }
+  .project h3{font-size:22px; color:var(--ink);}
+  .project-sub{color:var(--ink-soft); font-size:15px; margin-bottom:16px; max-width:620px;}
+  .project ul{margin:0 0 18px; padding-left:20px; color:var(--ink); font-size:14.5px;}
+  .project li{margin-bottom:6px;}
+  .project li::marker{color:var(--accent); font-weight:700;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink); font-weight:500;
+    border:1.5px solid var(--ink); padding:4px 10px; border-radius:20px; background:var(--paper-2);
+  }
+  .project-links{display:flex; gap:20px; font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600;}
+  .project-links a{color:var(--accent);}
+  .project-links a::after{content:" ↗";}
+
+  /* SKILLS */
+  .skill-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:24px;}
+  .skill-cat .label{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px; font-weight:700;}
+  .skill-chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink); font-weight:500;
+    background:var(--paper-2); border:1.5px solid var(--ink); padding:5px 11px; border-radius:20px;
+  }
+
+  /* FOOTER */
+  footer{border-top:2px solid var(--ink); padding:56px 0 40px; margin-top:20px;}
+  .contact-row{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;}
+  .contact-links{display:flex; gap:16px; font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600;}
+  .foot-note{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-soft); margin-top:36px;}
+
+  @media (max-width:640px){
+    .title-block{grid-template-columns:1fr;}
+    .title-block div{border-right:none; border-bottom:1px solid var(--grid);}
+    .navlinks{gap:14px;}
+    .navlinks a{display:none;}
+    .navlinks a:nth-child(1), .navlinks a:nth-child(4){display:inline;}
+    .project{padding:24px 22px 24px 32px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand-mark">N.SINGH<span class="dot"> // </span>PORTFOLIO</span>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Portfolio — Sheet No. 01</span>
+    <h1 class="name">Neeta <span class="hl">Singh</span></h1>
+    <div class="role">Data &amp; ML Professional — Analytics · Machine Learning · Applied GenAI</div>
+    <p class="tagline">Trained to design structures that hold weight. Now I build systems that hold data — models, pipelines, and dashboards people actually use to make decisions.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn primary">View projects</a>
+      <a href="https://github.com/neetas21" class="btn" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://linkedin.com/in/neetasingh239" class="btn" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+
+    <div class="title-block">
+      <div>
+        <div class="label">Drawn by</div>
+        <div class="val">Neeta Singh</div>
+      </div>
+      <div>
+        <div class="label">Background</div>
+        <div class="val">B.Tech Civil Eng., NIT Raipur</div>
+      </div>
+      <div>
+        <div class="label">Status</div>
+        <div class="val">Open to Data / ML / GenAI roles</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="divider"><span class="swatch" style="background:var(--blue);"></span><span class="lbl">About</span><span class="rule"></span></div>
+    <p class="about-text">B.Tech in Civil Engineering (NIT Raipur, 2025) turned data professional, now building end-to-end data and ML solutions — from predictive models and RAG-based GenAI apps to business-facing dashboards. I like working with messy real-world data and turning it into decisions people can act on. Open to roles across data analysis, data science, and applied ML/GenAI.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="divider"><span class="swatch" style="background:var(--pink);"></span><span class="lbl">Projects</span><span class="rule"></span></div>
+
+    <div class="project" style="--accent:var(--blue);">
+      <div class="project-head">
+        <span class="project-idx">01</span>
+        <h3>Catalog Defect Detection &amp; LLM-Assisted Correction</h3>
+      </div>
+      <p class="project-sub">An ML pipeline that flags incomplete e-commerce listings and rewrites them with an LLM, grounded in a threshold tuned for real business cost.</p>
+      <ul>
+        <li>Logistic Regression → XGBoost trained on ~94K Amazon listings, with the decision threshold tuned against the cost of missed defects vs. false positives</li>
+        <li>Benchmarked zero-shot, few-shot, and Chain-of-Thought prompting for description generation, scored via embedding similarity</li>
+        <li>Deployed as a live, monitored Streamlit app</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span>
+        <span class="tag">Groq LLaMA 3.3</span><span class="tag">Sentence Transformers</span><span class="tag">Streamlit</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/neetas21/catalog-defect-detection" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project" style="--accent:var(--pink);">
+      <div class="project-head">
+        <span class="project-idx">02</span>
+        <h3>FashionFind — Retrieval-Grounded Fashion Assistant</h3>
+      </div>
+      <p class="project-sub">Turns natural-language style queries into recommendations pulled from a real product catalog, so results are grounded, not invented.</p>
+      <ul>
+        <li>Embeds product descriptions with Sentence Transformers, indexed via FAISS for cosine-similarity search plus budget filtering</li>
+        <li>Retrieved products passed to Groq LLaMA 3.3 (70B) for stylist-style natural language responses</li>
+        <li>Full ETL + vector-search + LLM pipeline over the Myntra product dataset, deployed on Streamlit</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Sentence Transformers</span><span class="tag">FAISS</span>
+        <span class="tag">Groq LLaMA 3.3</span><span class="tag">Pandas</span><span class="tag">Streamlit</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/neetas21/fashionfind" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://fashionfind-ai.streamlit.app" target="_blank" rel="noopener">Live demo</a>
+      </div>
+    </div>
+
+    <div class="project" style="--accent:var(--lime);">
+      <div class="project-head">
+        <span class="project-idx">03</span>
+        <h3>Netflix Customer Churn — Analysis &amp; Prediction</h3>
+      </div>
+      <p class="project-sub">Combined SQL diagnostics with two compared ML models to flag high-risk subscribers and turn findings into retention actions.</p>
+      <ul>
+        <li>SQL analysis found inactivity, basic-tier subscriptions, and unstable payment methods as top churn drivers</li>
+        <li>Random Forest (97.3% accuracy, 97% precision/recall on churn) outperformed Logistic Regression (89.6% accuracy)</li>
+        <li>Findings translated into concrete retention recommendations by segment</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">MySQL</span><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/neetas21/netflix_churn_analysis" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project" style="--accent:var(--amber);">
+      <div class="project-head">
+        <span class="project-idx">04</span>
+        <h3>FlowMind — Focus Pattern System for ADHD</h3>
+      </div>
+      <p class="project-sub">Clusters user behavior into ADHD-specific patterns and predicts peak focus windows, then coaches users with LLM-generated nudges.</p>
+      <ul>
+        <li>KMeans clustering groups users into behavioral archetypes — Avoider, Sprinter, Perfectionist, Drifter</li>
+        <li>Linear Regression predicts each user's personal peak-focus hours</li>
+        <li>Custom 0–100 procrastination score from delay count, task abandonment rate, and mood drag</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Groq LLaMA 3.3</span>
+        <span class="tag">Streamlit</span><span class="tag">SQLite</span><span class="tag">Plotly</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/neetas21/FlowMind" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://flowmind-adhd-focus-intelligence-system.streamlit.app" target="_blank" rel="noopener">Live demo</a>
+      </div>
+    </div>
+
+    <div class="project" style="--accent:var(--purple);">
+      <div class="project-head">
+        <span class="project-idx">05</span>
+        <h3>DMart Pricing &amp; Assortment Strategy</h3>
+      </div>
+      <p class="project-sub">Reframed a messy retail catalog export with no transaction data into a pricing and assortment strategy analysis.</p>
+      <ul>
+        <li>Cleaned 5,181 SKUs across 21 categories — mis-scraped brand fields, inconsistent labels, free-text quantities parsed to numeric</li>
+        <li>Cross-validated every SQL finding against an equivalent MongoDB aggregation pipeline</li>
+        <li>Found category-tiered discounting and zero branded competition in three private-label segments</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">MongoDB</span>
+        <span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/neetas21/DMart-Pricing-Assortment-Strategy-Analysis" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="divider"><span class="swatch" style="background:var(--lime);"></span><span class="lbl">Skills</span><span class="rule"></span></div>
+    <div class="skill-grid">
+      <div class="skill-cat">
+        <div class="label">Languages / core</div>
+        <div class="skill-chips">
+          <span class="chip">Python</span><span class="chip">SQL</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="label">ML / modeling</div>
+        <div class="skill-chips">
+          <span class="chip">scikit-learn</span><span class="chip">XGBoost</span>
+          <span class="chip">Logistic Regression</span><span class="chip">Random Forest</span>
+          <span class="chip">KMeans</span><span class="chip">Linear Regression</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="label">GenAI / NLP</div>
+        <div class="skill-chips">
+          <span class="chip">LLM integration</span><span class="chip">RAG pipelines</span>
+          <span class="chip">Sentence Transformers</span><span class="chip">FAISS</span>
+          <span class="chip">Prompt engineering</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="label">Data</div>
+        <div class="skill-chips">
+          <span class="chip">Pandas</span><span class="chip">NumPy</span>
+          <span class="chip">Data cleaning</span><span class="chip">Feature engineering</span><span class="chip">EDA</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="label">Tools / deployment</div>
+        <div class="skill-chips">
+          <span class="chip">Streamlit</span><span class="chip">Jupyter</span><span class="chip">Git / GitHub</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="label">BI / visualization</div>
+        <div class="skill-chips">
+          <span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Plotly</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="label">Databases</div>
+        <div class="skill-chips">
+          <span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">MongoDB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="divider"><span class="swatch" style="background:var(--purple);"></span><span class="lbl">Contact</span><span class="rule"></span></div>
+    <div class="contact-row">
+      <div>
+        <h2 style="font-size:26px; color:var(--ink);">Let's talk data.</h2>
+        <p style="color:var(--ink-soft); margin-top:8px; max-width:420px;">Open to data analyst, data scientist, and ML/GenAI roles. Reach out on either link below.</p>
+      </div>
+      <div class="contact-links">
+        <a href="https://github.com/neetas21" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://linkedin.com/in/neetasingh239" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="foot-note">SHEET 01/01 — LAST REVISED 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
